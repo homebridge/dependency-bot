@@ -276,12 +276,8 @@ runs:
                 version="$tag"
               else
                 unescaped_pattern=$(echo "$pattern" | sed 's/\\\+/\\/g')
-                version=$(npm view "$pkg" versions --json | jq -r ".[] | select(test(\"$unescaped_pattern\"))" | sort -V | tail -n 1)
-
-                if [ -z "$version" ]; then
-                  echo "::error::No versions found for $pkg matching pattern $unescaped_pattern"
-                  exit 1
-                fi
+                # The highest match by semver (scripts/resolve-pattern.sh)
+                version=$(bash "${{ github.action_path }}/scripts/resolve-pattern.sh" "$pkg" "$unescaped_pattern") || exit 1
               fi
 
               # Never let a version go down unless the config says so.
