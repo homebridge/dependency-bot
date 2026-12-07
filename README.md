@@ -265,7 +265,7 @@ Create a configuration file (default: `.github/homebridge-dependency-bot.json`) 
 | `directories[].packages` | Array of packages to update | Yes | - |
 | `directories[].packages[].name` | NPM package name | Yes | - |
 | `directories[].packages[].tag` | NPM dist-tag or version range to install (e.g., "beta", "^26.x.x"), or a list of them (e.g., `["alpha", "beta"]`) to install whichever resolves to the highest version | No* | - |
-| `directories[].packages[].pattern` | Regex pattern to match versions | No* | - |
+| `directories[].packages[].pattern` | Regex pattern to match versions. The highest match by semver is installed, so `2.5.0` beats `2.5.0-beta.3` | No* | - |
 | `allow_downgrade` | Let a resolved version be lower than the one in package.json (warns instead of failing). May be set at top level, per directory, or per package | No | `false` |
 
 *Note: Each package must specify either `tag` OR `pattern`, but not both.
