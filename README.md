@@ -263,7 +263,7 @@ Create a configuration file (default: `.github/homebridge-dependency-bot.json`) 
 | `directories` | Array of directories to process | Yes | - |
 | `directories[].directory` | Path to directory containing package.json | Yes | - |
 | `directories[].packages` | Array of packages to update | Yes | - |
-| `directories[].packages[].name` | NPM package name | Yes | - |
+| `directories[].packages[].name` | NPM package name. Must be a Homebridge-owned package (see [Safety Checks](#safety-checks)) | Yes | - |
 | `directories[].packages[].tag` | NPM dist-tag or version range to install (e.g., "beta", "^26.x.x"), or a list of them (e.g., `["alpha", "beta"]`) to install whichever resolves to the highest version | No* | - |
 | `directories[].packages[].pattern` | Regex pattern to match versions. The highest match by semver is installed, so `2.5.0` beats `2.5.0-beta.3` | No* | - |
 | `allow_downgrade` | Let a resolved version be lower than the one in package.json (warns instead of failing). May be set at top level, per directory, or per package | No | `false` |
@@ -376,6 +376,14 @@ install 1.6.1 instead of 1.11.4).
 
 ### Safety Checks
 
+- **Homebridge packages only.** If the config lists any package the Homebridge project doesn't
+  own, the run fails before anything is installed or pushed, including updates to the other
+  packages in the config. Allowed: `@homebridge/*`, `homebridge`, `homebridge-config-ui-x`,
+  `fast-srp-hap`, `ffmpeg-for-homebridge`, `@homebridge-plugins/homebridge-updater`, and `node`
+  (the runtime homebridge-apt-pkg bundles). No config option turns this off; the list is in
+  `scripts/check-owned.sh`.
+- **No install scripts.** Packages are installed with `--ignore-scripts`, so no `preinstall` or
+  `postinstall` code from a package or its dependencies runs in the job.
 - **No downgrades.** Before installing, the bot compares the resolved version with the one in
   `package.json`. If it's lower (by semver, so `2.5.0` beats `2.5.0-beta.3`), the run fails and
   nothing is pushed. Set `allow_downgrade: true` on the package, directory or config when a step
