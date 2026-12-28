@@ -378,9 +378,9 @@ install 1.6.1 instead of 1.11.4).
 
 - **Homebridge packages only.** If the config lists any package the Homebridge project doesn't
   own, the run fails before anything is installed or pushed, including updates to the other
-  packages in the config. Allowed: `@homebridge/*`, `@homebridge-plugins/*`, `homebridge`,
-  `homebridge-config-ui-x`, `fast-srp-hap`, `ffmpeg-for-homebridge`, and `node` (the runtime
-  homebridge-apt-pkg bundles). No config option turns this off; the list is in
+  packages in the config. Allowed: `@homebridge/*`, `homebridge`, `homebridge-config-ui-x`,
+  `fast-srp-hap`, `ffmpeg-for-homebridge`, `@homebridge-plugins/homebridge-updater`, and `node`
+  (the runtime homebridge-apt-pkg bundles). No config option turns this off; the list is in
   `scripts/check-owned.sh`.
 - **No downgrades.** Before installing, the bot compares the resolved version with the one in
   `package.json`. If it's lower (by semver, so `2.5.0` beats `2.5.0-beta.3`), the run fails and

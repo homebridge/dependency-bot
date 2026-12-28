@@ -35,6 +35,7 @@ blocks @matter/nodejs
 blocks @homebridge/hap-nodejs @matter/main
 blocks @matter/main @homebridge/hap-nodejs
 blocks homebridge-some-plugin
+blocks @homebridge-plugins/homebridge-some-plugin
 blocks @homebridge-evil/hap-nodejs
 blocks @homebridge
 blocks "@homebridge/hap-nodejs@npm:evil"

@@ -21,8 +21,8 @@ names=$(jq -r '.directories[].packages[].name' "$config") || {
   exit 1
 }
 
-# Scopes owned by the Homebridge project.
-owned_scope='^@(homebridge|homebridge-plugins)/[a-z0-9][a-z0-9._-]*$'
+# The scope owned by the Homebridge project.
+owned_scope='^@homebridge/[a-z0-9][a-z0-9._-]*$'
 
 failed=0
 while IFS= read -r name; do
@@ -31,6 +31,8 @@ while IFS= read -r name; do
   case "$name" in
     # Unscoped packages published from github.com/homebridge.
     homebridge | homebridge-config-ui-x | fast-srp-hap | ffmpeg-for-homebridge) ;;
+    # Bundled by homebridge-apt-pkg. Only this package, not the whole @homebridge-plugins scope.
+    @homebridge-plugins/homebridge-updater) ;;
     # The one third-party exception: homebridge-apt-pkg bundles the Node.js runtime.
     node) ;;
     *)
