@@ -153,6 +153,9 @@ runs:
             exit 1
           fi
 
+          # Stop here if the config lists a package Homebridge doesn't own (scripts/check-owned.sh).
+          bash "${{ github.action_path }}/scripts/check-owned.sh" "$config_abs" || exit 1
+
           user_name=$(jq -r '.git_user.name // "Homebridge Dependency Bot"' "$config_abs")
           user_email=$(jq -r '.git_user.email // "actions@github.com"' "$config_abs")
           auto_merge=$(jq -r '.auto_merge // false' "$config_abs")
