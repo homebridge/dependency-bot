@@ -382,6 +382,8 @@ install 1.6.1 instead of 1.11.4).
   `fast-srp-hap`, `ffmpeg-for-homebridge`, `@homebridge-plugins/homebridge-updater`, and `node`
   (the runtime homebridge-apt-pkg bundles). No config option turns this off; the list is in
   `scripts/check-owned.sh`.
+- **No install scripts.** Packages are installed with `--ignore-scripts`, so no `preinstall` or
+  `postinstall` code from a package or its dependencies runs in the job.
 - **No downgrades.** Before installing, the bot compares the resolved version with the one in
   `package.json`. If it's lower (by semver, so `2.5.0` beats `2.5.0-beta.3`), the run fails and
   nothing is pushed. Set `allow_downgrade: true` on the package, directory or config when a step

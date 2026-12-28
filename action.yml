@@ -295,7 +295,9 @@ runs:
               fi
 
               echo "::notice::Installing $pkg@$version in $dir"
-              npm install "$pkg@$version" --save-exact --package-lock=false || {
+              # Only package.json is needed, so never run install scripts: they are code from the package
+              # and its dependencies, and this job can push.
+              npm install "$pkg@$version" --save-exact --package-lock=false --ignore-scripts || {
                 echo "::error::Failed to install $pkg@$version"
                 exit 1
               }
